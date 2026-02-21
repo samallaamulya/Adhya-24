@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for crops, prices, diseases...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div>
+                    <h1 class="dashboard-title">Welcome Back, Farmer! 🌾</h1>
+                    <p class="dashboard-subtitle">Here's what's happening with your farm today</p>
+                </div>
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add New Crop
+                </button>
+            </div>
+
+            <!-- Weather & Quick Stats -->
+            <div class="dashboard-grid">
+                <!-- Weather Widget -->
+                <div class="widget weather-widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-cloud-sun"></i>
+                            Weather Today
+                        </h3>
+                        <span class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Hyderabad, IN
+                        </span>
+                    </div>
+                    <div class="weather-content">
+                        <div class="weather-main">
+                            <div class="weather-temp">28°C</div>
+                            <div class="weather-icon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                        </div>
+                        <div class="weather-desc">Partly Cloudy</div>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Humidity: 65%</span>
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-wind"></i>
+                                <span>Wind: 12 km/h</span>
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-umbrella"></i>
+                                <span>Rain: 20%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Predicted Price Card -->
+                <div class="widget stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">AI Predicted Price</div>
+                        <div class="stat-value">₹4,850<span class="stat-unit">/quintal</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            12.5% increase expected
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yield Prediction Card -->
+                <div class="widget stat-card">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Expected Yield</div>
+                        <div class="stat-value">42<span class="stat-unit">quintals/acre</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            8% above average
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crop Health Card -->
+                <div class="widget stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Crop Health Score</div>
+                        <div class="stat-value">92<span class="stat-unit">/100</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-check-circle"></i>
+                            Excellent condition
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Price Chart -->
+            <div class="widget chart-widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-chart-area"></i>
+                        Current Market Prices
+                    </h3>
+                    <div class="widget-actions">
+                        <select class="chart-selector" id="cropSelector">
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="sugarcane">Sugarcane</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Compost Recommendation & Advisory -->
+            <div class="dashboard-grid-2">
+                <!-- Compost Recommendation Panel -->
+                <div class="widget compost-widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-recycle"></i>
+                            Smart Compost Recommendation
+                        </h3>
+                    </div>
+                    <div class="compost-content">
+                        <div class="compost-status">
+                            <div class="compost-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <div class="compost-title">Optimal Mix Ready</div>
+                                <div class="compost-subtitle">Based on your soil type: Loamy</div>
+                            </div>
+                        </div>
+                        <div class="compost-mix">
+                            <div class="mix-item">
+                                <span class="mix-label">Organic Matter</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="mix-value">60%</span>
+                            </div>
+                            <div class="mix-item">
+                                <span class="mix-label">Nitrogen</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 25%"></div>
+                                </div>
+                                <span class="mix-value">25%</span>
+                            </div>
+                            <div class="mix-item">
+                                <span class="mix-label">Phosphorus</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 15%"></div>
+                                </div>
+                                <span class="mix-value">15%</span>
+                            </div>
+                        </div>
+                        <div class="compost-metrics">
+                            <div class="metric">
+                                <span class="metric-label">pH Level</span>
+                                <span class="metric-value">6.8</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Temperature</span>
+                                <span class="metric-value">55°C</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Maturity</span>
+                                <span class="metric-value">12 days</span>
+                            </div>
+                        </div>
+                        <a href="compost.html" class="btn-secondary full-width">
+                            View Detailed Report
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Advisory Suggestions Section -->
+                <div class="widget advisory-widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-lightbulb"></i>
+                            AI Advisory Suggestions
+                        </h3>
+                    </div>
+                    <div class="advisory-list">
+                        <div class="advisory-item priority-high">
+                            <div class="advisory-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="advisory-content">
+                                <div class="advisory-title">Irrigation Alert</div>
+                                <div class="advisory-desc">Soil moisture is below optimal level. Consider irrigating within 24 hours.</div>
+                                <div class="advisory-time">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="advisory-item priority-medium">
+                            <div class="advisory-icon">
+                                <i class="fas fa-cloud-rain"></i>
+                            </div>
+                            <div class="advisory-content">
+                                <div class="advisory-title">Weather Update</div>
+                                <div class="advisory-desc">Rain expected in 3 days. Good time to apply fertilizers.</div>
+                                <div class="advisory-time">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="advisory-item priority-low">
+                            <div class="advisory-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="advisory-content">
+                                <div class="advisory-title">Market Opportunity</div>
+                                <div class="advisory-desc">Rice prices are trending up. Consider selling in next 7-10 days.</div>
+                                <div class="advisory-time">1 day ago</div>
+                            </div>
+                        </div>
+                        <div class="advisory-item priority-low">
+                            <div class="advisory-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="advisory-content">
+                                <div class="advisory-title">Crop Suggestion</div>
+                                <div class="advisory-desc">Based on soil analysis, consider planting legumes in rotation.</div>
+                                <div class="advisory-time">2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="disease-detection.html" class="action-card">
+                    <i class="fas fa-leaf"></i>
+                    <span>Scan Crop Disease</span>
+                </a>
+                <a href="market-forecast.html" class="action-card">
+                    <i class="fas fa-chart-line"></i>
+                    <span>View Price Forecast</span>
+                </a>
+                <a href="marketplace.html" class="action-card">
+                    <i class="fas fa-store"></i>
+                    <span>Browse Marketplace</span>
+                </a>
+                <a href="voice-assistant.html" class="action-card">
+                    <i class="fas fa-microphone"></i>
+                    <span>Ask Voice AI</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

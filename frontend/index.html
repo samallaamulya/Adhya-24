@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVerse AI - Intelligent Smart Agriculture Ecosystem</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>AgriVerse AI</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="voice-assistant.html">Voice AI</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="dashboard.html" class="btn-primary">Get Started</a>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">AgriVerse AI</h1>
+                <p class="hero-subtitle">Empowering Farmers with AI, Voice & Smart Advisory</p>
+                <div class="hero-cta">
+                    <a href="dashboard.html" class="btn-cta btn-cta-primary">
+                        <i class="fas fa-brain"></i>
+                        Get Smart Advisory
+                    </a>
+                    <a href="voice-assistant.html" class="btn-cta btn-cta-secondary">
+                        <i class="fas fa-microphone"></i>
+                        Talk to AI
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Voice Assistant Section -->
+    <section class="voice-section">
+        <div class="container">
+            <div class="voice-content">
+                <div class="voice-left">
+                    <h2 class="section-title">Speak in Your Regional Language</h2>
+                    <p class="section-description">
+                        Get instant AI-powered agricultural advice in your native language. 
+                        Just ask and our intelligent assistant will help you make informed decisions.
+                    </p>
+                    <div class="voice-example">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>"What fertilizer should I use?"</span>
+                    </div>
+                    <div class="voice-languages">
+                        <span class="language-tag">Telugu</span>
+                        <span class="language-tag">Hindi</span>
+                        <span class="language-tag">Tamil</span>
+                        <span class="language-tag">English</span>
+                    </div>
+                </div>
+                <div class="voice-right">
+                    <div class="voice-interactive">
+                        <button class="mic-button" id="micButton">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <div class="waveform" id="waveform">
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                        </div>
+                        <p class="voice-status">Tap to speak</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Intelligent Agriculture Solutions</h2>
+                <p class="section-description">
+                    Comprehensive AI-powered tools to revolutionize your farming operations
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">AI Price Forecasting</h3>
+                    <p class="feature-description">
+                        Predict future crop prices with advanced LSTM models and maximize your profits with data-driven insights.
+                    </p>
+                    <a href="market-forecast.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="feature-title">Crop Disease Detection</h3>
+                    <p class="feature-description">
+                        Instantly identify crop diseases with AI-powered image recognition and get treatment recommendations.
+                    </p>
+                    <a href="disease-detection.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Compost System</h3>
+                    <p class="feature-description">
+                        Optimize soil health with intelligent compost recommendations based on your soil and crop type.
+                    </p>
+                    <a href="compost.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Crop Advisory</h3>
+                    <p class="feature-description">
+                        Get personalized crop recommendations and farming strategies powered by artificial intelligence.
+                    </p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="feature-title">Farmer–Buyer Marketplace</h3>
+                    <p class="feature-description">
+                        Connect directly with buyers, eliminate middlemen, and get fair prices for your produce.
+                    </p>
+                    <a href="marketplace.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 class="feature-title">Weather & Alerts</h3>
+                    <p class="feature-description">
+                        Real-time weather forecasts and critical alerts to protect your crops and plan operations.
+                    </p>
+                    <a href="dashboard.html" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Active Farmers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Predictions Made</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">AI Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        <span>AgriVerse AI</span>
+                    </div>
+                    <p>Empowering farmers with intelligent agriculture solutions</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="marketplace.html">Marketplace</a>
+                        <a href="voice-assistant.html">Voice AI</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Features</h4>
+                        <a href="disease-detection.html">Disease Detection</a>
+                        <a href="market-forecast.html">Price Forecast</a>
+                        <a href="compost.html">Compost System</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgriVerse AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

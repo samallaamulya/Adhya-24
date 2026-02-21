@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Forecast - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item active">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Market Price Forecast</h2>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Market Forecast Content -->
+        <div class="dashboard-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-heading">AI-Powered Price Forecasting</h1>
+                    <p class="page-description">LSTM-based predictions to maximize your selling profits</p>
+                </div>
+            </div>
+
+            <!-- Crop Selector & Current Price -->
+            <div class="dashboard-grid">
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-seedling"></i>
+                            Select Crop
+                        </h3>
+                    </div>
+                    <div class="crop-selector-grid">
+                        <button class="crop-option active" data-crop="rice">
+                            <i class="fas fa-seedling"></i>
+                            <span>Rice</span>
+                        </button>
+                        <button class="crop-option" data-crop="wheat">
+                            <i class="fas fa-wheat"></i>
+                            <span>Wheat</span>
+                        </button>
+                        <button class="crop-option" data-crop="cotton">
+                            <i class="fas fa-cloud"></i>
+                            <span>Cotton</span>
+                        </button>
+                        <button class="crop-option" data-crop="sugarcane">
+                            <i class="fas fa-candy-cane"></i>
+                            <span>Sugarcane</span>
+                        </button>
+                        <button class="crop-option" data-crop="corn">
+                            <i class="fas fa-corn"></i>
+                            <span>Corn</span>
+                        </button>
+                        <button class="crop-option" data-crop="soybean">
+                            <i class="fas fa-leaf"></i>
+                            <span>Soybean</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="widget stat-card highlight">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Current Market Price</div>
+                        <div class="stat-value large">₹4,320<span class="stat-unit">/quintal</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            ₹180 (4.3%) from last week
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget stat-card highlight">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">AI Predicted Price (30 days)</div>
+                        <div class="stat-value large">₹4,850<span class="stat-unit">/quintal</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            ₹530 (12.3%) increase expected
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Price Chart -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-chart-line"></i>
+                        Historical Price Trend
+                    </h3>
+                    <div class="widget-actions">
+                        <button class="time-range-btn active" data-range="6m">6M</button>
+                        <button class="time-range-btn" data-range="1y">1Y</button>
+                        <button class="time-range-btn" data-range="2y">2Y</button>
+                        <button class="time-range-btn" data-range="5y">5Y</button>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="historicalChart"></canvas>
+                </div>
+            </div>
+
+            <!-- LSTM Prediction Chart -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-robot"></i>
+                        LSTM Predicted Future Prices
+                    </h3>
+                    <div class="forecast-info">
+                        <span class="info-badge">
+                            <i class="fas fa-check-circle"></i>
+                            95.2% Accuracy
+                        </span>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+                <div class="prediction-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #3b82f6;"></span>
+                        <span>Historical Data</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #22c55e;"></span>
+                        <span>AI Prediction</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: rgba(34, 197, 94, 0.2);"></span>
+                        <span>Confidence Interval</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Impact & Best Selling Time -->
+            <div class="dashboard-grid-2">
+                <!-- Policy Impact Simulation -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-balance-scale"></i>
+                            Policy Impact Simulation
+                        </h3>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="policyToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="policy-content">
+                        <div class="policy-info">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Simulate the impact of government policies on future crop prices</p>
+                        </div>
+                        <div class="policy-scenarios">
+                            <div class="scenario-item">
+                                <div class="scenario-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="scenario-content">
+                                    <h4>MSP Increase Scenario</h4>
+                                    <p>If MSP increases by 10%</p>
+                                    <div class="scenario-impact positive">
+                                        Expected Price: ₹5,280/quintal (+8.9%)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenario-item">
+                                <div class="scenario-icon">
+                                    <i class="fas fa-ship"></i>
+                                </div>
+                                <div class="scenario-content">
+                                    <h4>Export Restriction</h4>
+                                    <p>If export restrictions are imposed</p>
+                                    <div class="scenario-impact negative">
+                                        Expected Price: ₹4,120/quintal (-4.6%)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenario-item">
+                                <div class="scenario-icon">
+                                    <i class="fas fa-umbrella"></i>
+                                </div>
+                                <div class="scenario-content">
+                                    <h4>Weather Support</h4>
+                                    <p>If crop insurance is enhanced</p>
+                                    <div class="scenario-impact neutral">
+                                        Expected Price: ₹4,650/quintal (+1.2%)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Selling Time -->
+                <div class="widget best-time-widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-calendar-star"></i>
+                            Best Selling Time Recommendation
+                        </h3>
+                    </div>
+                    <div class="best-time-content">
+                        <div class="recommendation-card">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>Optimal Selling Window</h4>
+                            <div class="date-range">
+                                <div class="date-item">
+                                    <span class="date-label">From</span>
+                                    <span class="date-value">March 15, 2024</span>
+                                </div>
+                                <div class="date-separator">→</div>
+                                <div class="date-item">
+                                    <span class="date-label">To</span>
+                                    <span class="date-value">March 25, 2024</span>
+                                </div>
+                            </div>
+                            <div class="expected-price">
+                                <span class="price-label">Expected Peak Price:</span>
+                                <span class="price-value">₹4,950/quintal</span>
+                            </div>
+                            <div class="profit-potential">
+                                <i class="fas fa-coins"></i>
+                                <span>Potential Profit: ₹630/quintal (+14.6%)</span>
+                            </div>
+                        </div>
+                        <div class="factors-list">
+                            <h5>Key Factors Influencing Timing:</h5>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Peak demand period for rice</li>
+                                <li><i class="fas fa-check"></i> Limited market supply expected</li>
+                                <li><i class="fas fa-check"></i> Favorable government procurement</li>
+                                <li><i class="fas fa-check"></i> Stable weather conditions</li>
+                            </ul>
+                        </div>
+                        <button class="btn-primary full-width">
+                            <i class="fas fa-bell"></i>
+                            Set Price Alert
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Insights -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-lightbulb"></i>
+                        Market Insights & Analysis
+                    </h3>
+                </div>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon bg-green">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Demand Surge</h4>
+                            <p>Rice demand is expected to increase by 18% in the next quarter due to festival season</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon bg-orange">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Weather Impact</h4>
+                            <p>Delayed monsoon in neighboring regions may reduce supply, pushing prices higher</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon bg-blue">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Export Opportunity</h4>
+                            <p>International demand for basmati rice is at a 5-year high, creating export opportunities</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon bg-purple">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Storage Advantage</h4>
+                            <p>Consider storing produce for 2-3 weeks to capitalize on predicted price increase</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Comparison Table -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-table"></i>
+                        Regional Price Comparison
+                    </h3>
+                </div>
+                <div class="price-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Market/Region</th>
+                                <th>Current Price</th>
+                                <th>Change (7d)</th>
+                                <th>Predicted (30d)</th>
+                                <th>Opportunity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hyderabad APMC</strong></td>
+                                <td>₹4,320</td>
+                                <td class="positive">+4.3%</td>
+                                <td>₹4,850</td>
+                                <td><span class="badge success">High</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mumbai Market</strong></td>
+                                <td>₹4,580</td>
+                                <td class="positive">+2.1%</td>
+                                <td>₹4,920</td>
+                                <td><span class="badge success">High</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delhi Mandi</strong></td>
+                                <td>₹4,450</td>
+                                <td class="negative">-1.2%</td>
+                                <td>₹4,680</td>
+                                <td><span class="badge warning">Medium</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bangalore APMC</strong></td>
+                                <td>₹4,280</td>
+                                <td class="positive">+5.8%</td>
+                                <td>₹4,780</td>
+                                <td><span class="badge success">High</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kolkata Market</strong></td>
+                                <td>₹4,150</td>
+                                <td class="neutral">0.0%</td>
+                                <td>₹4,420</td>
+                                <td><span class="badge">Low</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/market-forecast.js"></script>
+</body>
+</html>

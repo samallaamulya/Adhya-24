@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Compost System - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item active">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Smart Compost System</h2>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Compost Content -->
+        <div class="dashboard-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-heading">AI-Optimized Compost Management</h1>
+                    <p class="page-description">Get intelligent recommendations for optimal soil health and crop nutrition</p>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <div class="widget compost-form-widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-cog"></i>
+                        Configure Compost Parameters
+                    </h3>
+                </div>
+                <form class="compost-form" id="compostForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="soilType">
+                                <i class="fas fa-mountain"></i>
+                                Soil Type
+                            </label>
+                            <select id="soilType" class="form-control">
+                                <option value="">Select soil type</option>
+                                <option value="sandy">Sandy Soil</option>
+                                <option value="loamy" selected>Loamy Soil</option>
+                                <option value="clay">Clay Soil</option>
+                                <option value="silt">Silt Soil</option>
+                                <option value="peat">Peat Soil</option>
+                                <option value="chalk">Chalk Soil</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cropType">
+                                <i class="fas fa-seedling"></i>
+                                Crop Type
+                            </label>
+                            <select id="cropType" class="form-control">
+                                <option value="">Select crop type</option>
+                                <option value="rice" selected>Rice</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="corn">Corn</option>
+                                <option value="cotton">Cotton</option>
+                                <option value="sugarcane">Sugarcane</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldSize">
+                                <i class="fas fa-ruler-combined"></i>
+                                Field Size (Acres)
+                            </label>
+                            <input type="number" id="fieldSize" class="form-control" value="5" min="1" max="1000">
+                        </div>
+                        <div class="form-group">
+                            <label for="season">
+                                <i class="fas fa-calendar-alt"></i>
+                                Growing Season
+                            </label>
+                            <select id="season" class="form-control">
+                                <option value="kharif" selected>Kharif (Monsoon)</option>
+                                <option value="rabi">Rabi (Winter)</option>
+                                <option value="zaid">Zaid (Summer)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary large">
+                        <i class="fas fa-magic"></i>
+                        Generate Recommendation
+                    </button>
+                </form>
+            </div>
+
+            <!-- Recommendation Display -->
+            <div class="compost-recommendation" id="compostRecommendation">
+                <div class="dashboard-grid-2">
+                    <!-- Compost Mix -->
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h3>
+                                <i class="fas fa-flask"></i>
+                                Recommended Compost Mix
+                            </h3>
+                            <span class="status-badge success">Optimal</span>
+                        </div>
+                        <div class="compost-mix-details">
+                            <div class="mix-component">
+                                <div class="component-header">
+                                    <span class="component-name">Organic Matter</span>
+                                    <span class="component-value">60%</span>
+                                </div>
+                                <div class="progress-bar large">
+                                    <div class="progress-fill bg-green" style="width: 60%"></div>
+                                </div>
+                                <p class="component-desc">Farm waste, crop residue, green leaves</p>
+                            </div>
+                            <div class="mix-component">
+                                <div class="component-header">
+                                    <span class="component-name">Nitrogen (N)</span>
+                                    <span class="component-value">25%</span>
+                                </div>
+                                <div class="progress-bar large">
+                                    <div class="progress-fill bg-blue" style="width: 25%"></div>
+                                </div>
+                                <p class="component-desc">Urea, ammonium sulfate, poultry manure</p>
+                            </div>
+                            <div class="mix-component">
+                                <div class="component-header">
+                                    <span class="component-name">Phosphorus (P)</span>
+                                    <span class="component-value">10%</span>
+                                </div>
+                                <div class="progress-bar large">
+                                    <div class="progress-fill bg-purple" style="width: 10%"></div>
+                                </div>
+                                <p class="component-desc">Rock phosphate, bone meal</p>
+                            </div>
+                            <div class="mix-component">
+                                <div class="component-header">
+                                    <span class="component-name">Potassium (K)</span>
+                                    <span class="component-value">5%</span>
+                                </div>
+                                <div class="progress-bar large">
+                                    <div class="progress-fill bg-orange" style="width: 5%"></div>
+                                </div>
+                                <p class="component-desc">Wood ash, potassium sulfate</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batch Quality Status -->
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h3>
+                                <i class="fas fa-clipboard-check"></i>
+                                Current Batch Quality
+                            </h3>
+                        </div>
+                        <div class="quality-indicators">
+                            <div class="quality-item">
+                                <div class="quality-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="quality-info">
+                                    <div class="quality-label">pH Level</div>
+                                    <div class="quality-value">6.8 <span class="quality-status">Optimal</span></div>
+                                    <div class="quality-range">Target: 6.5 - 7.5</div>
+                                </div>
+                            </div>
+                            <div class="quality-item">
+                                <div class="quality-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="quality-info">
+                                    <div class="quality-label">Temperature</div>
+                                    <div class="quality-value">55°C <span class="quality-status">Active</span></div>
+                                    <div class="quality-range">Target: 50 - 60°C</div>
+                                </div>
+                            </div>
+                            <div class="quality-item">
+                                <div class="quality-icon warning">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="quality-info">
+                                    <div class="quality-label">Moisture Content</div>
+                                    <div class="quality-value">48% <span class="quality-status warning">Low</span></div>
+                                    <div class="quality-range">Target: 50 - 60%</div>
+                                </div>
+                            </div>
+                            <div class="quality-item">
+                                <div class="quality-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="quality-info">
+                                    <div class="quality-label">C:N Ratio</div>
+                                    <div class="quality-value">28:1 <span class="quality-status">Good</span></div>
+                                    <div class="quality-range">Target: 25 - 30:1</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overall-quality">
+                            <div class="quality-score">
+                                <div class="score-circle">
+                                    <span class="score-number">87</span>
+                                    <span class="score-total">/100</span>
+                                </div>
+                                <div class="score-label">Overall Quality Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Charts -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-chart-area"></i>
+                            pH & Temperature Monitoring
+                        </h3>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-chart="ph">pH Level</button>
+                            <button class="chart-tab" data-chart="temp">Temperature</button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="monitoringChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Application Schedule -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-calendar-check"></i>
+                            Application Schedule
+                        </h3>
+                    </div>
+                    <div class="schedule-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">Week 1</div>
+                                <div class="timeline-title">Initial Mix Preparation</div>
+                                <div class="timeline-desc">Combine organic materials and turn pile</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">Week 2-3</div>
+                                <div class="timeline-title">Active Composting Phase</div>
+                                <div class="timeline-desc">Monitor temperature, turn every 3 days</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-marker">
+                                <i class="fas fa-sync"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">Week 4 (Current)</div>
+                                <div class="timeline-title">Maturation Phase</div>
+                                <div class="timeline-desc">Reduce turning frequency, monitor moisture</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending">
+                            <div class="timeline-marker">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">Week 6-8</div>
+                                <div class="timeline-title">Curing & Testing</div>
+                                <div class="timeline-desc">Final quality checks, ready for application</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending">
+                            <div class="timeline-marker">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">Week 9</div>
+                                <div class="timeline-title">Field Application</div>
+                                <div class="timeline-desc">Apply to field, 2-3 tons per acre</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips & Best Practices -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-lightbulb"></i>
+                            Tips & Best Practices
+                        </h3>
+                    </div>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <i class="fas fa-tint"></i>
+                            <h4>Maintain Moisture</h4>
+                            <p>Keep compost as moist as a wrung-out sponge for optimal microbial activity</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-wind"></i>
+                            <h4>Ensure Aeration</h4>
+                            <p>Turn pile regularly to provide oxygen and prevent anaerobic conditions</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Balance Carbon & Nitrogen</h4>
+                            <p>Mix green materials (nitrogen) with brown materials (carbon) at 1:3 ratio</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-thermometer-half"></i>
+                            <h4>Monitor Temperature</h4>
+                            <p>Ideal range is 50-60°C for pathogen elimination and faster decomposition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/compost.js"></script>
+</body>
+</html>

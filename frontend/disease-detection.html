@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detection - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item active">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Crop Disease Detection</h2>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Disease Detection Content -->
+        <div class="dashboard-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-heading">AI-Powered Crop Disease Detection</h1>
+                    <p class="page-description">Upload a photo of your crop to instantly identify diseases and get treatment recommendations</p>
+                </div>
+            </div>
+
+            <div class="detection-layout">
+                <!-- Upload Section -->
+                <div class="widget upload-widget">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-upload"></i>
+                            Upload Crop Image
+                        </h3>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Drag & Drop Image Here</h4>
+                            <p>or click to browse</p>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-folder-open"></i>
+                                Choose File
+                            </button>
+                            <p class="upload-hint">Supports: JPG, PNG, JPEG (Max 5MB)</p>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="remove-image" id="removeImage">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn-scan" id="scanBtn" disabled>
+                        <i class="fas fa-search"></i>
+                        Scan Crop for Disease
+                    </button>
+                    <div class="scanning-loader" id="scanningLoader" style="display: none;">
+                        <div class="loader-spinner"></div>
+                        <p>Analyzing image with AI...</p>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="widget results-widget" id="resultsWidget" style="display: none;">
+                    <div class="widget-header">
+                        <h3>
+                            <i class="fas fa-clipboard-check"></i>
+                            Detection Results
+                        </h3>
+                        <span class="result-badge" id="resultBadge">Analyzed</span>
+                    </div>
+                    <div class="results-content">
+                        <div class="result-disease">
+                            <div class="disease-header">
+                                <div class="disease-icon">
+                                    <i class="fas fa-virus"></i>
+                                </div>
+                                <div>
+                                    <h4 class="disease-name" id="diseaseName">Late Blight</h4>
+                                    <p class="disease-scientific">Phytophthora infestans</p>
+                                </div>
+                            </div>
+                            <div class="confidence-meter">
+                                <div class="confidence-label">
+                                    <span>Confidence Level</span>
+                                    <span class="confidence-value" id="confidenceValue">94%</span>
+                                </div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4 class="result-heading">
+                                <i class="fas fa-info-circle"></i>
+                                Disease Information
+                            </h4>
+                            <p class="result-text" id="diseaseInfo">
+                                Late blight is a devastating disease that affects tomatoes and potatoes. 
+                                It thrives in cool, moist conditions and can quickly destroy entire crops 
+                                if left untreated. Early detection and treatment are crucial.
+                            </p>
+                        </div>
+
+                        <div class="result-section">
+                            <h4 class="result-heading">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Symptoms to Watch
+                            </h4>
+                            <ul class="symptoms-list" id="symptomsList">
+                                <li><i class="fas fa-check"></i> Dark brown spots on leaves</li>
+                                <li><i class="fas fa-check"></i> White fungal growth on undersides</li>
+                                <li><i class="fas fa-check"></i> Rapid wilting and decay</li>
+                                <li><i class="fas fa-check"></i> Affected fruit becomes brown and shriveled</li>
+                            </ul>
+                        </div>
+
+                        <div class="result-section treatment-section">
+                            <h4 class="result-heading">
+                                <i class="fas fa-prescription-bottle"></i>
+                                Treatment Recommendations
+                            </h4>
+                            <div class="treatment-steps" id="treatmentSteps">
+                                <div class="treatment-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>Immediate Action</h5>
+                                        <p>Remove and destroy all infected plant parts immediately to prevent spread</p>
+                                    </div>
+                                </div>
+                                <div class="treatment-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Fungicide Application</h5>
+                                        <p>Apply copper-based fungicide or chlorothalonil every 7-10 days</p>
+                                    </div>
+                                </div>
+                                <div class="treatment-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>Prevention</h5>
+                                        <p>Improve air circulation, avoid overhead watering, and use resistant varieties</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn-primary">
+                                <i class="fas fa-download"></i>
+                                Download Report
+                            </button>
+                            <button class="btn-secondary" onclick="location.reload()">
+                                <i class="fas fa-redo"></i>
+                                Scan Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Scans -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3>
+                        <i class="fas fa-history"></i>
+                        Recent Scans
+                    </h3>
+                </div>
+                <div class="recent-scans">
+                    <div class="scan-item">
+                        <div class="scan-thumbnail">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="scan-info">
+                            <div class="scan-disease">Powdery Mildew</div>
+                            <div class="scan-date">2 days ago</div>
+                        </div>
+                        <div class="scan-confidence">
+                            <span class="confidence-badge high">89%</span>
+                        </div>
+                        <button class="scan-action">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="scan-item">
+                        <div class="scan-thumbnail">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="scan-info">
+                            <div class="scan-disease">Leaf Rust</div>
+                            <div class="scan-date">5 days ago</div>
+                        </div>
+                        <div class="scan-confidence">
+                            <span class="confidence-badge high">92%</span>
+                        </div>
+                        <button class="scan-action">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="scan-item">
+                        <div class="scan-thumbnail">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="scan-info">
+                            <div class="scan-disease">Healthy Crop</div>
+                            <div class="scan-date">1 week ago</div>
+                        </div>
+                        <div class="scan-confidence">
+                            <span class="confidence-badge healthy">98%</span>
+                        </div>
+                        <button class="scan-action">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/disease-detection.js"></script>
+</body>
+</html>

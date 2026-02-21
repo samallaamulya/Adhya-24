@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item active">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Farmer–Buyer Marketplace</h2>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Marketplace Content -->
+        <div class="dashboard-content">
+            <!-- Distress Sale Alert Banner -->
+            <div class="alert-banner distress">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="alert-content">
+                    <strong>Distress Sale Alert!</strong>
+                    <span>Farmers in drought-affected areas need urgent buyers. Support them today.</span>
+                </div>
+                <button class="alert-action">View Listings</button>
+            </div>
+
+            <!-- Marketplace Header -->
+            <div class="marketplace-header">
+                <div class="header-left">
+                    <h1 class="page-heading">Direct Farm-to-Buyer Platform</h1>
+                    <p class="page-description">Eliminate middlemen, get fair prices</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Product
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters & Search -->
+            <div class="marketplace-filters">
+                <div class="filter-group">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products, crops, locations...">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option value="">All Crop Types</option>
+                        <option value="rice">Rice</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="pulses">Pulses</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">All Locations</option>
+                        <option value="andhra">Andhra Pradesh</option>
+                        <option value="telangana">Telangana</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="maharashtra">Maharashtra</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Sort By</option>
+                        <option value="recent">Most Recent</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="quantity">Quantity Available</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="product-badge urgent">Urgent Sale</div>
+                    <div class="product-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Premium Basmati Rice</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Ramesh Kumar</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Warangal, Telangana</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">50 Quintals</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">Grade A</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹4,500</span>
+                            <span class="price-unit">/quintal</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-wheat"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Organic Wheat</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Suresh Reddy</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Karimnagar, Telangana</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">75 Quintals</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">Organic Certified</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹2,850</span>
+                            <span class="price-unit">/quintal</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="product-badge new">New Listing</div>
+                    <div class="product-image">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Cotton Bales</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Venkat Naidu</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Guntur, Andhra Pradesh</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">120 Quintals</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">Grade A+</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹6,200</span>
+                            <span class="price-unit">/quintal</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Fresh Tomatoes</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Lakshmi Devi</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rangareddy, Telangana</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">30 Quintals</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">Fresh Pick</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹1,850</span>
+                            <span class="price-unit">/quintal</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card">
+                    <div class="product-badge featured">Featured</div>
+                    <div class="product-image">
+                        <i class="fas fa-candy-cane"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Sugarcane</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Krishna Rao</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Nalgonda, Telangana</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">200 Tonnes</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">High Sugar Content</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹3,200</span>
+                            <span class="price-unit">/tonne</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Fresh Mangoes</h3>
+                        <div class="product-farmer">
+                            <i class="fas fa-user"></i>
+                            <span>Srinivas Murthy</span>
+                        </div>
+                        <div class="product-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kolar, Karnataka</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Quantity</span>
+                                <span class="detail-value">15 Quintals</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality</span>
+                                <span class="detail-value">Premium Export</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">₹8,500</span>
+                            <span class="price-unit">/quintal</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                            <button class="btn-contact">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more">
+                <button class="btn-secondary">
+                    <i class="fas fa-spinner"></i>
+                    Load More Products
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="product-form">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" class="form-control" placeholder="e.g., Premium Basmati Rice" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Crop Type</label>
+                        <select class="form-control" required>
+                            <option value="">Select crop type</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quality Grade</label>
+                        <select class="form-control" required>
+                            <option value="">Select grade</option>
+                            <option value="a+">Grade A+</option>
+                            <option value="a">Grade A</option>
+                            <option value="b">Grade B</option>
+                            <option value="organic">Organic Certified</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="form-control" placeholder="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <select class="form-control" required>
+                            <option value="quintal">Quintals</option>
+                            <option value="tonne">Tonnes</option>
+                            <option value="kg">Kilograms</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Price per Unit (₹)</label>
+                    <input type="number" class="form-control" placeholder="4500" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-control" placeholder="e.g., Warangal, Telangana" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" rows="3" placeholder="Describe your product..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" class="form-control" accept="image/*">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-check"></i>
+                        List Product
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('addProductModal').style.display='none'">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/marketplace.js"></script>
+</body>
+</html>

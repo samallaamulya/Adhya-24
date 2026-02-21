@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant - AgriVerse AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/voice-assistant.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body voice-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriVerse AI</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#crop-advisory" class="nav-item">
+                <i class="fas fa-seedling"></i>
+                <span>Crop Advisory</span>
+            </a>
+            <a href="disease-detection.html" class="nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Disease Detection</span>
+            </a>
+            <a href="market-forecast.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Market Prices</span>
+            </a>
+            <a href="compost.html" class="nav-item">
+                <i class="fas fa-recycle"></i>
+                <span>Compost System</span>
+            </a>
+            <a href="marketplace.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+            <a href="voice-assistant.html" class="nav-item active">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Assistant</span>
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Top Navbar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Voice Assistant</h2>
+            </div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="voiceLanguageSelect">
+                        <option value="en">English</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                    </select>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Farmer+User&background=22c55e&color=fff" alt="User">
+                    <span>Farmer User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Voice Assistant Content -->
+        <div class="dashboard-content voice-content">
+            <div class="voice-assistant-container">
+                <!-- Voice Interface Panel -->
+                <div class="voice-panel">
+                    <div class="voice-header">
+                        <h1 class="voice-title">
+                            <i class="fas fa-microphone-alt"></i>
+                            AI Voice Assistant
+                        </h1>
+                        <p class="voice-subtitle">Ask me anything about farming in your language</p>
+                        
+                        <!-- Mode Selector -->
+                        <div class="mode-selector" id="modeSelector">
+                            <button class="mode-btn active" data-mode="speech-to-speech" title="Speak and listen to responses">
+                                <i class="fas fa-microphone"></i>
+                                <i class="fas fa-volume-up"></i>
+                                <span>Speech ⇄ Speech</span>
+                            </button>
+                            <button class="mode-btn" data-mode="text-to-text" title="Type and read responses">
+                                <i class="fas fa-keyboard"></i>
+                                <i class="fas fa-file-alt"></i>
+                                <span>Text ⇄ Text</span>
+                            </button>
+                            <button class="mode-btn" data-mode="speech-to-text" title="Speak and read responses">
+                                <i class="fas fa-microphone"></i>
+                                <i class="fas fa-file-alt"></i>
+                                <span>Speech → Text</span>
+                            </button>
+                            <button class="mode-btn" data-mode="text-to-speech" title="Type and listen to responses">
+                                <i class="fas fa-keyboard"></i>
+                                <i class="fas fa-volume-up"></i>
+                                <span>Text → Speech</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Microphone Button -->
+                    <div class="voice-mic-container">
+                        <div class="mic-pulse-ring" id="pulseRing"></div>
+                        <button class="voice-mic-button" id="voiceMicBtn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="voice-status" id="voiceStatus">
+                        <p>Tap the microphone to start speaking</p>
+                    </div>
+
+                    <!-- Language Quick Select -->
+                    <div class="voice-language-pills">
+                        <button class="language-pill active" data-lang="en">
+                            <i class="fas fa-flag-usa"></i>
+                            English
+                        </button>
+                        <button class="language-pill" data-lang="te">
+                            <i class="fas fa-flag"></i>
+                            తెలుగు
+                        </button>
+                        <button class="language-pill" data-lang="hi">
+                            <i class="fas fa-flag"></i>
+                            हिंदी
+                        </button>
+                        <button class="language-pill" data-lang="ta">
+                            <i class="fas fa-flag"></i>
+                            தமிழ்
+                        </button>
+                    </div>
+
+                    <!-- Quick Prompts -->
+                    <div class="quick-prompts">
+                        <p class="prompts-title">Try asking:</p>
+                        <div class="prompt-chips">
+                            <button class="prompt-chip">
+                                <i class="fas fa-leaf"></i>
+                                What fertilizer should I use?
+                            </button>
+                            <button class="prompt-chip">
+                                <i class="fas fa-cloud-sun"></i>
+                                Will it rain tomorrow?
+                            </button>
+                            <button class="prompt-chip">
+                                <i class="fas fa-chart-line"></i>
+                                What's the rice price today?
+                            </button>
+                            <button class="prompt-chip">
+                                <i class="fas fa-bug"></i>
+                                How to treat crop disease?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat History Panel -->
+                <div class="chat-panel">
+                    <div class="chat-header">
+                        <h3>
+                            <i class="fas fa-comments"></i>
+                            Conversation History
+                        </h3>
+                        <button class="btn-clear-chat" id="clearChatBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Welcome Message -->
+                        <div class="chat-message assistant">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">AgriVerse AI</span>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                                <div class="message-text">
+                                    Namaste! 🙏 I'm your AI farming assistant. I can help you with:
+                                    <ul>
+                                        <li>Crop disease diagnosis and treatment</li>
+                                        <li>Weather forecasts and alerts</li>
+                                        <li>Market price predictions</li>
+                                        <li>Fertilizer and soil recommendations</li>
+                                        <li>Best practices for crop cultivation</li>
+                                    </ul>
+                                    Feel free to ask me anything in English, Telugu, Hindi, or Tamil!
+                                </div>
+                                <button class="btn-play-audio">
+                                    <i class="fas fa-volume-up"></i>
+                                    Play Response
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sample User Message -->
+                        <div class="chat-message user">
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">You</span>
+                                    <span class="message-time">2 min ago</span>
+                                </div>
+                                <div class="message-text">
+                                    What fertilizer should I use for rice cultivation?
+                                </div>
+                            </div>
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+
+                        <!-- Sample AI Response -->
+                        <div class="chat-message assistant">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">AgriVerse AI</span>
+                                    <span class="message-time">2 min ago</span>
+                                </div>
+                                <div class="message-text">
+                                    For rice cultivation, I recommend the following fertilizer schedule:
+                                    <br><br>
+                                    <strong>Base Application (Before Planting):</strong><br>
+                                    • Urea: 120 kg/hectare<br>
+                                    • DAP (Diammonium Phosphate): 100 kg/hectare<br>
+                                    • Muriate of Potash: 60 kg/hectare<br>
+                                    <br>
+                                    <strong>Top Dressing (During Growth):</strong><br>
+                                    • Week 3-4: Additional Urea 60 kg/hectare<br>
+                                    • Week 6-7: Final Urea dose 40 kg/hectare<br>
+                                    <br>
+                                    💡 <em>Tip: Apply fertilizers when soil is moist for better absorption. Avoid over-application to prevent environmental damage.</em>
+                                </div>
+                                <button class="btn-play-audio active">
+                                    <i class="fas fa-volume-up"></i>
+                                    Play Response
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sample User Message 2 -->
+                        <div class="chat-message user">
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">You</span>
+                                    <span class="message-time">1 min ago</span>
+                                </div>
+                                <div class="message-text">
+                                    How much water does rice need per day?
+                                </div>
+                            </div>
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+
+                        <!-- Sample AI Response 2 -->
+                        <div class="chat-message assistant">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">AgriVerse AI</span>
+                                    <span class="message-time">1 min ago</span>
+                                </div>
+                                <div class="message-text">
+                                    Rice water requirements vary by growth stage:
+                                    <br><br>
+                                    <strong>🌱 Vegetative Stage (0-40 days):</strong><br>
+                                    5-7 mm water depth maintained<br>
+                                    <br>
+                                    <strong>🌾 Reproductive Stage (40-70 days):</strong><br>
+                                    7-10 mm water depth maintained<br>
+                                    <br>
+                                    <strong>🌾 Grain Filling Stage (70-100 days):</strong><br>
+                                    3-5 mm water depth, then drain before harvest<br>
+                                    <br>
+                                    📊 Total water requirement: 1200-1500 mm throughout the season<br>
+                                    <br>
+                                    ☀️ Current weather in your area shows good conditions for irrigation. Would you like me to check today's weather forecast?
+                                </div>
+                                <button class="btn-play-audio">
+                                    <i class="fas fa-volume-up"></i>
+                                    Play Response
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Input Alternative -->
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Type your question here..." id="chatInput">
+                        <button class="btn-send" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Features Info -->
+            <div class="voice-features">
+                <div class="feature-info-card">
+                    <i class="fas fa-language"></i>
+                    <h4>Multi-Language Support</h4>
+                    <p>Speak in Telugu, Hindi, Tamil, or English - the AI understands all</p>
+                </div>
+                <div class="feature-info-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>Context-Aware AI</h4>
+                    <p>Remembers your previous questions and provides relevant follow-up answers</p>
+                </div>
+                <div class="feature-info-card">
+                    <i class="fas fa-volume-up"></i>
+                    <h4>Voice Responses</h4>
+                    <p>Listen to AI responses in your preferred language with natural voice</p>
+                </div>
+                <div class="feature-info-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>24/7 Available</h4>
+                    <p>Get instant farming advice anytime, anywhere, day or night</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+</body>
+</html>
